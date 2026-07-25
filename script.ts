@@ -10,7 +10,7 @@ async function main() {
         create: {
           title: "Hello World 2",
           content: "This is my second post!",
-          published: true,
+          isPublished: true,
         },
       },
     },
