@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 node_modules/
 dist/
 .env
@@ -8,4 +9,11 @@ node_modules
 .env
 
 >>>>>>> main
+=======
+node_modules
+.env
+dist
+build
+
+>>>>>>> dev
 /generated/prisma

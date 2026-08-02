@@ -1,108 +1,108 @@
 import { prisma } from "./lib/prisma";
 
 async function run() {
-  // const createUser = await prisma.user.create({
-  //     data:{
-  //         name : "JKR",
-  //         email: "jkr@gmail.com",
-  //         role : "ADMIN"
-  //     }
-  // })
+  // create user
+  //   const createUser = await prisma.user.create({
+  //     data: {
+  //       name: "Pk2",
+  //       email: "pk2@gmail.com"
+  //     },
+  //   });
+  //   console.log("created user",createUser)
 
-  // console.log("Created User :",createUser)
-
-  //create a post
+  //    create user
   //   const createPost = await prisma.post.create({
   //     data: {
-  //       title: "My First Post",
-  //       content: "This is the content of my first post.",
-  //       isPublished: true,
-  //       authorId: 5,
+  //       title: "This is title",
+  //       content: "This is post content",
+  //       authorId: 1,
   //     },
   //   });
+  //   console.log("create post",createPost)
 
-  //   console.log("Created Post :", createPost);
-
-  //create profile
+  //   create profile
   //   const createProfile = await prisma.profile.create({
   //     data: {
-  //       bio: "This is my bio.",
-  //       userId: 7,
+  //       bio: "from Bangladesh",
+  //       userId: 1,
   //     },
   //   });
+  //   console.log("create profile",createProfile)
 
-  //   console.log("Created Profile :", createProfile);
+  // retrieve  all user
+  //   const users = await prisma.user.findMany({
+  //     // include: {
+  //     //   posts: true,
+  //     //   profile: true,
+  //     // },
+  //     select: {
+  //      id : true,
+  //      name : true,
+  //      email : true,
+  //       posts: true,
+  //       profile: true,
+  //     },
+  //   });
+  //   console.dir(users, { depth: Infinity });
 
-  //retrieve all user
+  // update user
+  //   const updateUser = await prisma.profile.update({
+  //     where: {
+  //       userId: 1,
+  //     },
+  //     data: {
+  //       bio: "Web Dev",
+  //     },
+  //     select: {
+  //       id: true,
+  //       bio: true,
+  //       user: {
+  //         select: {
+  //           name: true,
+  //           email: true,
+  //         },
+  //       },
+  //     },
+  //   });
+  //   console.log("updated user", updateUser);
 
-  // const user = await prisma.user.findMany()
-
-  // const user = await prisma.user.findMany({
-  //     where : {email :{endsWith : "gmail.com"}}
-  // })
-
-  // const user = await prisma.user.findUnique({
-  //     // where : {email : "pk2@gmail.com"}
-  //     where : {id : 5}
-  // })
-
-  // const user = await prisma.user.findMany({
-  //     // where : {email : "pk2@gmail.com"}
-  //     // where : {id : 5}
-  //     include : {
+  // get user data by id
+  // const getUserDataById = await prisma.user.findUnique({
+  //     where : {
+  //         id : 2
+  //     },
+  //     include :{
   //         posts : true,
   //         profile : true
   //     }
   // })
 
-  // const user = await prisma.user.findMany({
-  //     select :{
-  //         id: true,
-  //         name: true,
-  //         email: true,
-  //         posts : true,
-  //         profile : true
+  // console.log("user",getUserDataById)
+
+  // delete user
+  // const deleteUser = await prisma.user.delete({
+  //     where: {
+  //         // email : 'pk2@gmail.com'
+  //         id: 2
   //     }
   // })
-  // // console.log("all user:",user)
-  // console.dir(user,{depth : Infinity})
+  // console.log('delete user',deleteUser)
 
-  // const updateProfile = await prisma.profile.update({
-  //     where : {userId : 5},
-  //     data : {
-  //         bio : "Web Developer"
-  //     }
-  // });
+  // update or insert data
 
-  //    console.log(updateProfile)
-
-  //delete user
-//   const deleteUser = await prisma.user.delete({
-//     where: { id: 6 },
-//   });
-//   console.log(deleteUser);
-
-//get user by id
-//   const user = await prisma.user.findUnique({
-//     where: { id: 6 },
-//     include: {
-//       posts: true,
-//       profile: true,
-//     },
-//   });
-//   console.log(user);
-
-const upsertUser = await prisma.user.upsert({
-    where : {email : "pk2026@gmail.com"},
-    update : {name : "Pk2026"},
-    create : {
-        name : "Pk2026",
-        email : "pk2026@gmail.com"
-    }
-})
-
-console.log("upsertUser:",upsertUser)
-
-
+  const upsertUser = await prisma.user.upsert({
+    where: {
+      email: "gk@gmail.com",
+    },
+    update: {
+      name: "GK 2",
+    },
+    create: {
+      name: "GK",
+      email: "gk@gmail.com",
+    },
+  });
+  console.log("upsert user", upsertUser);
 }
+
 run();
