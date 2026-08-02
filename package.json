@@ -1,14 +1,23 @@
 {
   "name": "hello-prisma",
   "version": "1.0.0",
+<<<<<<< HEAD
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+=======
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "ts-node --transpile-only src/index.ts"
+>>>>>>> main
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+<<<<<<< HEAD
   "type": "module",
   "devDependencies": {
     "@types/node": "^26.0.1",
@@ -22,5 +31,17 @@
     "@prisma/client": "^7.8.0",
     "dotenv": "^17.4.2",
     "pg": "^8.22.0"
+=======
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "prisma": "^6.16.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.1"
+>>>>>>> main
   }
 }

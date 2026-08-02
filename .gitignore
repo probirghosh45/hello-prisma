@@ -1,4 +1,11 @@
+<<<<<<< HEAD
 node_modules/
 dist/
 .env
+=======
+node_modules
+# Keep environment variables out of version control
+.env
+
+>>>>>>> main
 /generated/prisma
